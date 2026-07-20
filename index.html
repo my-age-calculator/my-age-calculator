@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Age Calculator - Live Age Tracker</title>
+    <meta name="description" content="Calculate your exact age in years, months, weeks, days, hours, minutes, and live seconds. Fast, mobile-friendly, and accurate age calculator.">
+    <meta name="keywords" content="age calculator, live age calculator, exact age, birth calculator, my age calculator">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://my-age-calculator.github.io/my-age-calculator/">
+    
+    <!-- URL Encoded Safe SVG Icon for Browser Tab -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%231d4ed8%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%2710%27%3E%3C%2Fcircle%3E%3Cpolyline%20points%3D%2712%206%2012%2012%2016%2014%27%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E">
+
+    <!-- Google Search Console Verification Tag -->
+    <meta name="google-site-verification" content="wjmdf5McGZcG-2JD31gVi_5uJ5Zmp5pZCI0byHt5A60" />
+
+    <!-- Open Graph SEO -->
+    <meta property="og:title" content="My Age Calculator - Live Age Tracker">
+    <meta property="og:description" content="Track your age down to the exact second in real-time. Fast and easy to use.">
+    <meta property="og:type" content="website">
+</head>
+<body>
+
+    <main class="container">
+        <header>
+            <!-- Header Logo (No-Text Abstract Clock Shape) -->
+            <div class="logo">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+            </div>
+            <h1>My Age Calculator</h1>
+        </header>
+
+        <!-- Using Smart Text input with Numeric mode to force default mobile numeric keyboards -->
+        <div class="form-group">
+            <label for="dob">जन्म तिथि (DD/MM/YYYY):</label>
+            <input type="text" id="dob" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off" required>
+        </div>
+
+        <div class="form-group">
+            <label for="tillDate">इस तिथि तक आयु (DD/MM/YYYY):</label>
+            <input type="text" id="tillDate" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off">
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-calc" onclick="startCalculation()">Calculate Age</button>
+            <button class="btn-reset" onclick="resetCalculator()">Reset</button>
+        </div>
+
+        <div class="results-grid" id="resultsGrid">
+            <div class="result-box full-width">
+                <div class="box-val" id="box-live">-</div>
+                <div class="box-lbl">सटीक आयु (Exact Live Age)</div>
+            </div>
+            <div class="result-box">
+                <div class="box-val" id="box-years">-</div>
+                <div class="box-lbl">कुल वर्ष (Total Years)</div>
+            </div>
+            <div class="result-box">
+                <div class="box-val" id="box-months">-</div>
+                <div class="box-lbl">कुल महीने (Total Months)</div>
+            </div>
+            <div class="result-box">
+                <div class="box-val" id="box-weeks">-</div>
+                <div class="box-lbl">कुल सप्ताह (Total Weeks)</div>
+            </div>
+            <div class="result-box">
+                <div class="box-val" id="box-days">-</div>
+                <div class="box-lbl">कुल दिन (Total Days)</div>
+            </div>
+            <div class="result-box">
+                <div class="box-val" id="box-hours">-</div>
+                <div class="box-lbl">कुल घंटे (Total Hours)</div>
+            </div>
+            <div class="result-box">
+                <div class="box-val" id="box-minutes">-</div>
+                <div class="box-lbl">कुल मिनट (Total Minutes)</div>
+            </div>
+            <div class="result-box full-width">
+                <div class="box-val" id="box-seconds">-</div>
+                <div class="box-lbl">लाइव सेकंड्स (Live Seconds Tracking)</div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 My Age Calculator</p>
+            <div class="footer-links">
+                <span onclick="toggleModal('terms')">Terms & Condition</span>
+                <span onclick="toggleModal('privacy')">Privacy Policy</span>
+            </div>
+        </footer>
+    </main>
+
+    <div class="modal" id="modal-terms">
+        <div class="modal-content">
+            <div class="modal-header">Terms & Condition</div>
+            <div class="modal-body">
+                Welcome to My Age Calculator. By using this free web tool, you agree to calculate your age details for informational purposes. We do not store your data.
+            </div>
+            <button class="modal-close" onclick="toggleModal('terms')">Close</button>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-privacy">
+        <div class="modal-content">
+            <div class="modal-header">Privacy Policy</div>
+            <div class="modal-body">
+                Your privacy matters. My Age Calculator executes all calculations locally inside your browser javascript. No calendar data or age logs are sent to any server.
+            </div>
+            <button class="modal-close" onclick="toggleModal('privacy')">Close</button>
+        </div>
+    </div>
+<style>
+    :root {
+        --primary: #1d4ed8;       
+        --primary-hover: #1e40af; 
+        --bg: #f1f5f9;            
+        --card-bg: #ffffff;
+        --text: #0f172a;          
+        --text-light: #334155;    
+        --border: #94a3b8;        
+    }
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        padding: 20px 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+    }
+    .container {
+        max-width: 500px;
+        width: 100%;
+        background: var(--card-bg);
+        padding: 25px;
+        border-radius: 16px;
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.15);
+        margin-top: 20px;
+    }
+    header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+    .logo {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, var(--primary), #2563eb);
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+    }
+    .logo svg {
+        width: 24px;
+        height: 24px;
+        fill: none;
+        stroke: white;
+        stroke-width: 2.5;
+    }
+    h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--text);
+    }
+    .form-group {
+        margin-bottom: 18px;
+    }
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--text);
+    }
+    input[type="text"] {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid var(--border);
+        border-radius: 8px;
+        font-size: 1rem;
+        color: var(--text);
+        background: var(--card-bg);
+        outline: none;
+        -webkit-appearance: none;
+    }
+    input[type="text"]:focus {
+        border-color: var(--primary);
+    }
+    .btn-group {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+    button {
+        padding: 12px;
+        font-size: 1rem;
+        font-weight: 700;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+    .btn-calc {
+        background-color: var(--primary);
+        color: white;
+    }
+    .btn-reset {
+        background-color: #e2e8f0;
+        color: var(--text); 
+        border: 1px solid var(--border);
+    }
+    .results-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-top: 10px;
+        display: none;
+    }
+    .result-box {
+        background: #f8fafc;
+        padding: 14px;
+        border-radius: 10px;
+        border: 2px solid var(--border);
+        text-align: center;
+        word-wrap: break-word;
+        overflow: hidden;
+    }
+    .result-box.full-width {
+        grid-column: span 2;
+        background: #dbeafe; 
+        border-color: var(--primary);
+    }
+    .box-val {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--primary);
+    }
+    .box-lbl {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text-light);
+        text-transform: uppercase;
+    }
+    footer {
+        margin-top: 25px;
+        font-size: 0.9rem;
+        text-align: center;
+        color: var(--text-light);
+    }
+    .footer-links span {
+        color: var(--primary);
+        cursor: pointer;
+        text-decoration: underline;
+        margin: 0 8px;
+        font-weight: 600;
+    }
+    .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(15, 23, 42, 0.6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+        z-index: 1000;
+    }
+    .modal.active {
+        opacity: 1;
+        pointer-events: auto;
+    }
+    .modal-content {
+        background: var(--card-bg);
+        padding: 24px;
+        border-radius: 12px;
+        max-width: 450px;
+        width: 100%;
+        max-height: 80vh;
+        overflow-y: auto;
+        border: 1px solid var(--border);
+    }
+    .modal-header {
+        font-size: 1.3rem;
+        font-weight: 800;
+        margin-bottom: 12px;
+        color: var(--text);
+    }
+    .modal-body {
+        font-size: 1rem;
+        color: var(--text-light);
+        margin-bottom: 20px;
+        line-height: 1.6;
+    }
+    .modal-close {
+        background: var(--primary);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 6px;
+        float: right;
+    }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "My Age Calculator",
+  "url": "https://github.io",
+  "description": "Calculate exact age with live tracking seconds. Mobile-optimized and PageSpeed friendly.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All"
+}
+</script>
+<script>
+    // Setup initial today's date in keyboard entry format
+    const today = new Date();
+    const dd = String(today.getDate()).padStart(2, '0');
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const yyyy = today.getFullYear();
+    document.getElementById('tillDate').value = `${dd}/${mm}/${yyyy}`;
+
+    let liveInterval = null;
+
+    // Auto-formatting mask listener to automatically add slashes on mobile keypress loops
+    const bindFormat = (id) => {
+        document.getElementById(id).addEventListener('input', function (e) {
+            let v = this.value.replace(/\D/g, '');
+            if (v.length > 2) v = v.substring(0, 2) + '/' + v.substring(2);
+            if (v.length > 5) v = v.substring(0, 5) + '/' + v.substring(5, 9);
+            this.value = v;
+        });
+    };
+    bindFormat('dob');
+    bindFormat('tillDate');
+
+    // Safe parser to turn text entry string (DD/MM/YYYY) into JavaScript absolute date object
+    function parseDateStr(str) {
+        const parts = str.split('/');
+        if (parts.length !== 3) return null;
+        const day = parseInt(parts[0], 10);
+        const month = parseInt(parts[1], 10) - 1;
+        const year = parseInt(parts[2], 10);
+        const date = new Date(year, month, day);
+        if (date.getFullYear() === year && date.getMonth() === month && date.getDate() === day) {
+            return date;
+        }
+        return null;
+    }
+
+    function startCalculation() {
+        const dobStr = document.getElementById('dob').value;
+        const tillStr = document.getElementById('tillDate').value;
+
+        const birthDate = parseDateStr(dobStr);
+        let targetDateBase = tillStr ? parseDateStr(tillStr) : new Date();
+
+        if (!birthDate) {
+            alert("कृपया सही जन्म तिथि डालें! फ़ॉर्मेट: DD/MM/YYYY (उदा. 15/08/1947)");
+            return;
+        }
+        if (tillStr && !targetDateBase) {
+            alert("कृपया गणना की सही तिथि डालें! फ़ॉर्मेट: DD/MM/YYYY");
+            return;
+        }
+
+        if (liveInterval) clearInterval(liveInterval);
+        document.getElementById('resultsGrid').style.display = 'grid';
+        
+        function updateAge() {
+            let targetDate = new Date(targetDateBase);
+            
+            // If tracking current live instance, synchronize seconds loops
+            if(!tillStr || targetDateBase.toDateString() === new Date().toDateString()){
+                targetDate = new Date();
+            }
+
+            const diffMs = targetDate - birthDate;
+            if (diffMs < 0) {
+                document.getElementById('box-live').innerText = "जन्म तिथि भविष्य में नहीं हो सकती!";
+                return;
+            }
+
+            const totalSeconds = Math.floor(diffMs / 1000);
+            const totalMinutes = Math.floor(totalSeconds / 60);
+            const totalHours = Math.floor(totalMinutes / 60);
+            const totalDays = Math.floor(totalHours / 24);
+            const totalWeeks = Math.floor(totalDays / 7);
+            
+            let years = targetDate.getFullYear() - birthDate.getFullYear();
+            let months = targetDate.getMonth() - birthDate.getMonth();
+            let days = targetDate.getDate() - birthDate.getDate();
+
+            if (days < 0) {
+                months--;
+                const prevMonth = new Date(targetDate.getFullYear(), targetDate.getMonth(), 0);
+                days += prevMonth.getDate();
+            }
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            const totalMonths = (targetDate.getFullYear() - birthDate.getFullYear()) * 12 + (targetDate.getMonth() - birthDate.getMonth());
+
+            document.getElementById('box-live').innerText = `${years} Y, ${months} M, ${days} D`;
+            document.getElementById('box-years').innerText = years.toLocaleString();
+            document.getElementById('box-months').innerText = Math.abs(totalMonths).toLocaleString();
+            document.getElementById('box-weeks').innerText = totalWeeks.toLocaleString();
+            document.getElementById('box-days').innerText = totalDays.toLocaleString();
+            document.getElementById('box-hours').innerText = totalHours.toLocaleString();
+            document.getElementById('box-minutes').innerText = totalMinutes.toLocaleString();
+            document.getElementById('box-seconds').innerText = totalSeconds.toLocaleString();
+        }
+
+        updateAge();
+        liveInterval = setInterval(updateAge, 1000);
+    }
+
+    function resetCalculator() {
+        if (liveInterval) clearInterval(liveInterval);
+        document.getElementById('dob').value = '';
+        const todayReset = new Date();
+        const ddR = String(todayReset.getDate()).padStart(2, '0');
+        const mmR = String(todayReset.getMonth() + 1).padStart(2, '0');
+        const yyyyR = todayReset.getFullYear();
+        document.getElementById('tillDate').value = `${ddR}/${mmR}/${yyyyR}`;
+        document.getElementById('resultsGrid').style.display = 'none';
+    }
+
+    function toggleModal(id) {
+        document.getElementById(`modal-${id}`).classList.toggle('active');
+    }
+</script>
+</body>
+</html>
